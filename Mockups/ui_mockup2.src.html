@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavilon UI mockup 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#4a2c14; --soft:#8a6440; --parch:#fff1d6; --parch2:#fbe3b8; --wood:#6b4426; --wood2:#5a3820; --dark:#3b2414; --gold:#f5a623; --green:#4caf50; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#2a1d14; font-family:'Baloo 2', system-ui, sans-serif; color:var(--ink); padding:24px 16px 60px; }
+  h2.cap { color:#f3d9b1; font-weight:700; font-size:26px; margin:34px auto 10px; width:1280px; }
+  p.note { color:#c9a97f; font-size:18px; width:1280px; margin:6px auto 0; }
+  .screen { position:relative; width:1280px; margin:0 auto; aspect-ratio:16/9; border-radius:22px; overflow:hidden; border:8px solid #120c08; background:#7fb04a; }
+  .screen.rest { background:#e8a565; background-image:linear-gradient(90deg,rgba(255,255,255,.08) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.08) 50%,transparent 50%); background-size:64px 64px; }
+  .screen.belt { background:#55545e; }
+  .panel { position:absolute; background:var(--wood); border:5px solid var(--dark); border-radius:26px; box-shadow:inset 0 0 0 3px #8a5a34, 0 10px 0 rgba(0,0,0,.25); padding:22px 26px; }
+  .title { color:#fff3dc; font-weight:800; font-size:34px; text-shadow:0 3px 0 var(--dark); line-height:1; }
+  .x { position:absolute; right:-18px; top:-18px; width:52px; }
+  .card { background:var(--parch); border:3px solid #c99b66; border-radius:18px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; background:rgba(0,0,0,.22); color:#ffe3ad; border-radius:999px; padding:2px 12px; font-weight:700; font-size:15px; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:8px; color:#fff; font-weight:800; text-shadow:0 2px 0 rgba(0,0,0,.3);
+         border-radius:16px; border:3px solid rgba(0,0,0,.25); border-bottom-width:7px; }
+  .b-green { background:#5cb85c; border-color:#2f7a33; } .b-yellow { background:#f6c933; border-color:#b8860b; color:#6b3c06; text-shadow:none; }
+  .b-gray { background:#a9a9a9; border-color:#707070; } .b-red { background:#e0584a; border-color:#9a2f25; }
+  .ico { width:44px; height:44px; object-fit:contain; }
+  .bubble { width:62px; height:62px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none; }
+  .bubble img { width:44px; height:44px; object-fit:contain; }
+  .row { display:flex; align-items:center; gap:12px; padding:7px 4px; border-bottom:2px dashed rgba(138,100,64,.25); font-weight:700; font-size:19px; }
+  .row:last-child { border-bottom:none; }
+  .row .v { margin-left:auto; font-weight:800; }
+  .row img { width:34px; height:34px; object-fit:contain; }
+  .bar { height:20px; border-radius:999px; background:#3b2414; border:3px solid #a8764a; overflow:hidden; }
+  .bar i { display:block; height:100%; background:linear-gradient(#ffd25c,#f5a623); border-radius:999px; }
+  .tag { position:absolute; top:-12px; right:12px; background:var(--green); color:#fff; font-size:14px; font-weight:800; padding:0 10px; border-radius:999px; border:2px solid #2f7a33; }
+  .ing { width:58px; height:58px; border-radius:14px; background:#fff8e8; border:2px solid #e2c08f; display:flex; align-items:center; justify-content:center; position:relative; }
+  .ing img { width:44px; height:44px; object-fit:contain; }
+  .ing b { position:absolute; right:-6px; bottom:-8px; background:var(--dark); color:#fff; font-size:13px; border-radius:999px; padding:0 6px; }
+  .arrow { color:#c98a3c; font-size:26px; font-weight:800; }
+  .seg { display:flex; background:#3b2414; border-radius:999px; padding:5px; width:420px; margin:0 auto; }
+  .seg span { flex:1; text-align:center; padding:6px 0; border-radius:999px; color:#e8cfa8; font-weight:800; font-size:20px; }
+  .seg span.on { background:var(--parch); color:var(--ink); }
+  .rb { width:84px; height:84px; border-radius:50%; background:var(--dark); border:4px solid var(--gold); display:flex; align-items:center; justify-content:center; position:relative; }
+  .rb svg { width:56px; height:56px; }
+  .rb.off svg.g { opacity:.4; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. SỔ QUẢN LÝ ============ -->
+<h2 class="cap">1 · Sổ quản lý (bấm chân dung)</h2>
+<div class="screen rest">
+  <div class="panel" style="left:4%; right:4%; top:5%; bottom:5%;">
+    <img class="x" src="../Assets/Materia/Ui/Btn_Close.png">
+    <!-- đầu trang -->
+    <div style="display:flex; align-items:center; gap:16px;">
+      <div style="width:84px; height:84px; border-radius:50%; background:var(--parch); border:4px solid var(--gold); overflow:hidden; flex:none;"><img src="../Assets/Materia/Characters/Waiters/Idle/Idle_00.png" style="width:130%; margin:-6px 0 0 -15%;"></div>
+      <div>
+        <div class="title">Nhà hàng Pavilon</div>
+        <div style="margin-top:6px; display:flex; gap:8px;"><span class="chip">👑 Cột mốc 0</span><span class="chip">★ 2.5 / 5</span></div>
+      </div>
+      <div style="margin-left:auto; width:420px;">
+        <div style="display:flex; justify-content:space-between; color:#ffe3ad; font-weight:700; font-size:17px; margin-bottom:4px;"><span>Doanh thu tới mốc tiếp</span><span>0 / 1K</span></div>
+        <div class="bar"><i style="width:12%"></i></div>
+      </div>
+    </div>
+    <!-- 5 thẻ số -->
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:16px;">
+      <div class="card" style="padding:10px 12px;"><div style="display:flex; align-items:center; gap:8px; font-weight:700; color:var(--soft);"><img class="ico" src="../Assets/Materia/Ui/MoneyIcon.png">Tiền mặt</div><div style="font-size:36px; font-weight:800; line-height:1.1;">137</div></div>
+      <div class="card" style="padding:10px 12px;"><div style="display:flex; align-items:center; gap:8px; font-weight:700; color:var(--soft);"><img class="ico" src="../Assets/Materia/UI_update/Artboard 13.png">Thu / phút</div><div style="font-size:36px; font-weight:800; line-height:1.1; color:#2f8a2f;">+0</div></div>
+      <div class="card" style="padding:10px 12px;"><div style="display:flex; align-items:center; gap:8px; font-weight:700; color:var(--soft);"><img class="ico" src="../Assets/Materia/UI_update/Artboard 8.png">Chi / phút</div><div style="font-size:36px; font-weight:800; line-height:1.1; color:#c0392b;">−0.9</div></div>
+      <div class="card" style="padding:10px 12px; background:#ffe1d6; border-color:#e59a86;"><div style="display:flex; align-items:center; gap:8px; font-weight:700; color:#a0503c;"><img class="ico" src="../Assets/Materia/UI_update/Artboard 69.png">Lời / lỗ</div><div style="font-size:36px; font-weight:800; line-height:1.1; color:#c0392b;">−0.9</div></div>
+      <div class="card" style="padding:10px 12px; background:#fff3c4; border-color:#e5b84a;"><div style="display:flex; align-items:center; gap:8px; font-weight:700; color:#9a6a10;"><img class="ico" src="../Assets/Materia/UI_update/Artboard 15.png">Điểm hạng</div><div style="font-size:36px; font-weight:800; line-height:1.1; color:#b7791f;">144</div></div>
+    </div>
+    <!-- 2 cột -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
+      <div class="card" style="padding:8px 16px;">
+        <div style="font-weight:800; font-size:21px; color:#b0601c;">Khách hàng</div>
+        <div class="row"><img src="../Assets/Materia/UI_update/Artboard 69.png">Đánh giá<span class="v" style="color:#c0392b;">2.5 / 5</span></div>
+        <div class="row"><img src="../Assets/Materia/Characters/Customer01/Satisfied01/Satisfied1_00.png">Đã phục vụ<span class="v">0</span></div>
+        <div class="row"><img src="../Assets/Materia/UI_update/Artboard 19.png">Bỏ về<span class="v">0</span></div>
+        <div class="row"><img src="../Assets/Materia/UI_update/Artboard 15.png">Chất lượng<span class="v" style="color:#2f8a2f;">×1.05</span></div>
+      </div>
+      <div class="card" style="padding:8px 16px;">
+        <div style="font-weight:800; font-size:21px; color:#b0601c;">Chi phí mỗi phút</div>
+        <div class="row"><img src="../Assets/Materia/Characters/Chef/WaitForOrder1/WaitForOrder1_00.png">Đầu bếp <span style="color:var(--soft); font-size:15px;">0 × 1.5</span><span class="v">0</span></div>
+        <div class="row"><img src="../Assets/Materia/Characters/Waiters/Idle/Idle_00.png">Phục vụ <span style="color:var(--soft); font-size:15px;">0 × 1.2</span><span class="v">0</span></div>
+        <div class="row"><img src="../Assets/Materia/HappyHarvest/Crops/Wheat/Sprites/Sprite_Wheat_05.png">Nông dân <span style="color:var(--soft); font-size:15px;">chưa có Farm</span><span class="v">0</span></div>
+        <div class="row"><img src="../Assets/Materia/UI_update/Artboard 8.png">Điện máy <span style="color:var(--soft); font-size:15px;">3 × 0.3</span><span class="v">0.9</span></div>
+      </div>
+    </div>
+    <!-- lời khuyên + nút -->
+    <div style="display:flex; gap:14px; margin-top:14px; align-items:stretch;">
+      <div style="flex:1; display:flex; align-items:center; gap:12px; background:#fff8e8; border:3px solid #e2c08f; border-radius:18px; padding:8px 14px;">
+        <img src="../Assets/Materia/Characters/Waiters/Idle/Idle_00.png" style="width:58px;">
+        <div style="font-weight:700; font-size:19px;">Quán đang đóng cửa. Bấm <b style="color:#c0392b;">Đã đóng cửa</b> trên thanh trên để mở lại.</div>
+      </div>
+      <div class="btn b-yellow" style="width:220px; font-size:24px;">Ngân hàng</div>
+    </div>
+  </div>
+</div>
+<p class="note">Gọn hơn: chỉ 4 dòng mỗi cột (bỏ dòng ít dùng), thẻ “Lời / lỗ” và “Điểm hạng” có màu riêng để nổi bật, tiến độ mốc là thanh vàng bo tròn.</p>
+
+<!-- ============ 2. VĂN PHÒNG FARM ============ -->
+<h2 class="cap">2 · Văn phòng Farm</h2>
+<div class="screen">
+  <div class="panel" style="left:5%; right:5%; top:6%; bottom:6%; display:flex; gap:22px;">
+    <img class="x" src="../Assets/Materia/Ui/Btn_Close.png">
+    <!-- trái: nhà + uy tín -->
+    <div style="flex:0 0 300px; display:flex; flex-direction:column; align-items:center;">
+      <div class="title" style="font-size:32px;">Văn phòng Farm</div>
+      <img src="../Assets/Materia/HappyHarvest/Baked/Farmhouse.png" style="width:240px; margin-top:8px;">
+      <div class="card" style="width:100%; padding:10px 14px; margin-top:6px;">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:18px;"><span>★ Uy tín</span><span>34 / 100</span></div>
+        <div class="bar" style="margin-top:6px;"><i style="width:34%"></i></div>
+        <div style="font-weight:700; font-size:16px; color:var(--soft); margin-top:6px;">Uy tín cao → giá thùng rẻ hơn</div>
+      </div>
+    </div>
+    <!-- phải -->
+    <div style="flex:1; display:flex; flex-direction:column; gap:12px;">
+      <div style="font-weight:800; font-size:21px; color:#ffd58a;">Hợp đồng nhập thùng</div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px;">
+        <div class="card" style="position:relative; padding:10px; text-align:center; border:4px solid var(--green);"><span class="tag">Đang dùng</span><img src="../Assets/Materia/Objects_1/box_03.png" style="width:56px;"><div style="font-weight:800; font-size:20px;">Thường</div><div style="font-weight:700; color:var(--soft); font-size:16px;">0.9 / thùng · xe ×1.0</div></div>
+        <div class="card" style="padding:10px; text-align:center;"><img src="../Assets/Materia/Objects_1/box_03.png" style="width:56px;"><div style="font-weight:800; font-size:20px;">Mua sỉ</div><div style="font-weight:700; color:var(--soft); font-size:16px;">0.8 · giao chậm</div></div>
+        <div class="card" style="padding:10px; text-align:center;"><img src="../Assets/Materia/Objects_1/box_03.png" style="width:56px;"><div style="font-weight:800; font-size:20px;">Giao gấp</div><div style="font-weight:700; color:var(--soft); font-size:16px;">1.3 · giao nhanh</div></div>
+      </div>
+      <!-- mua lại Farm -->
+      <div style="display:flex; align-items:center; gap:14px; background:#fff3c4; border:3px solid #e5b84a; border-radius:18px; padding:10px 14px;">
+        <img src="../Assets/Materia/UI_update/Artboard 15.png" style="width:70px;">
+        <div style="flex:1;">
+          <div style="font-weight:800; font-size:22px;">Mua lại Farm</div>
+          <div style="font-weight:700; font-size:16px; color:var(--soft);">Thuê nông dân · việc Farm thành doanh thu · thùng rẻ 30%</div>
+        </div>
+        <div class="btn b-green" style="width:150px; height:64px; font-size:24px;"><img src="../Assets/Materia/Ui/MoneyIcon.png" style="width:34px;">3K</div>
+      </div>
+      <!-- 3 nút -->
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:auto;">
+        <div class="btn b-yellow" style="height:70px; font-size:21px;"><img src="../Assets/Materia/UI_update/Artboard 13.png" style="width:34px;">Bảng lương</div>
+        <div class="btn b-green" style="height:70px; font-size:21px;"><img src="../Assets/Materia/Characters/Waiters/Idle/Idle_00.png" style="width:40px;">Xin việc</div>
+        <div class="btn b-gray" style="height:70px; font-size:21px;"><img src="../Assets/Materia/UI_update/Artboard 5.png" style="width:34px;">Về nhà hàng</div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="note">Thay danh sách 8 dòng bằng: hình nhà + thanh uy tín, 3 thẻ hợp đồng chọn bằng 1 chạm (thẻ đang dùng viền xanh), thẻ vàng “Mua lại Farm”, 3 nút lớn có icon.</p>
+
+<!-- ============ 3. NGÂN HÀNG ============ -->
+<h2 class="cap">3 · Ngân hàng</h2>
+<div class="screen rest">
+  <div class="panel" style="left:8%; right:8%; top:8%; bottom:8%; display:flex; gap:22px;">
+    <img class="x" src="../Assets/Materia/Ui/Btn_Close.png">
+    <div style="flex:0 0 360px; display:flex; flex-direction:column; gap:12px;">
+      <div class="title">Ngân hàng</div>
+      <div class="card" style="padding:14px; display:flex; align-items:center; gap:12px; background:#e3f6d8; border-color:#7cc36a;">
+        <div class="bubble" style="background:#5cb85c;"><img src="../Assets/Materia/UI_update/Artboard 69.png"></div>
+        <div><div style="font-weight:800; font-size:26px; color:#2f7a33;">Ổn định</div><div style="font-weight:700; color:#4a7a3a; font-size:16px;">Đủ vốn nhập hàng</div></div>
+      </div>
+      <div class="card" style="padding:10px 14px;">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:20px;"><span>Chi phí cố định</span><span style="color:#c0392b;">−0.9 / phút</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; margin-top:6px; font-weight:700; font-size:16px; color:var(--soft);">
+          <span>👨‍🍳 Đầu bếp 0</span><span>🧑 Phục vụ 0</span><span>⚡ Điện máy 0.9</span><span>🌾 Nông dân 0</span>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; gap:12px; justify-content:center;">
+      <div class="card" style="display:flex; align-items:center; gap:14px; padding:12px 14px;">
+        <img src="../Assets/Materia/Ui/Artboard 6.png" style="width:66px;">
+        <div style="flex:1;"><div style="font-weight:800; font-size:22px;">Vay vốn</div><div style="font-weight:700; color:var(--soft); font-size:16px;">200 – 1K · lãi 6–15% / ngày</div></div>
+        <div class="btn b-green" style="width:130px; height:58px; font-size:22px;">Xem</div>
+      </div>
+      <div class="card" style="display:flex; align-items:center; gap:14px; padding:12px 14px;">
+        <img src="../Assets/Materia/UI_update/Artboard 19.png" style="width:66px;">
+        <div style="flex:1;"><div style="font-weight:800; font-size:22px;">Nợ còn lại</div><div style="font-weight:700; color:var(--soft); font-size:16px;">Trả hết một lần</div></div>
+        <div class="btn b-gray" style="width:130px; height:58px; font-size:20px;">Không nợ</div>
+      </div>
+      <div class="card" style="display:flex; align-items:center; gap:14px; padding:12px 14px;">
+        <img src="../Assets/Materia/HappyHarvest/Crops/Wheat/Sprites/Sprite_Wheat_05.png" style="width:66px; height:66px; object-fit:contain;">
+        <div style="flex:1;"><div style="font-weight:800; font-size:22px;">Đi làm thuê ở Farm</div><div style="font-weight:700; color:var(--soft); font-size:16px;">Kiếm vốn, không phải vay</div></div>
+        <div class="btn b-yellow" style="width:130px; height:58px; font-size:22px;">Đi</div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="note">Trái: tình trạng (màu xanh / vàng / đỏ theo tình hình) + chi phí tách 4 mục. Phải: 3 thẻ hành động có icon. (Emoji 👨‍🍳 ⚡ 🌾 trong ô chi phí là tạm, bản thật dùng hình trong game.)</p>
+
+<!-- ============ 4. CÔNG THỨC ============ -->
+<h2 class="cap">4 · Bảng giá &amp; công thức</h2>
+<div class="screen belt">
+  <div class="panel" style="left:9%; right:9%; top:5%; bottom:5%;">
+    <img class="x" src="../Assets/Materia/Ui/Btn_Close.png">
+    <div class="seg"><span>Bảng giá</span><span class="on">Công thức</span></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:16px;">
+      <div class="card" style="padding:10px 14px;">
+        <div style="display:flex; align-items:center; gap:10px; font-weight:800; font-size:21px; color:#2d6fa8;"><img src="../Assets/Materia/Objects_1/box_02.png" style="width:46px;">Máy sơ chế <span style="font-size:15px; color:var(--soft);">thùng thô → nguyên liệu</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; margin-top:8px;">
+          <div style="display:flex; align-items:center; gap:8px;"><div class="ing"><img src="../Assets/Materia/Objects_1/box_03.png"><b>×3</b></div><span class="arrow">›</span><div class="ing"><img src="../Assets/Materia/Ingredient/37.png"></div><b>Trứng</b></div>
+          <div style="display:flex; align-items:center; gap:8px;"><div class="ing"><img src="../Assets/Materia/Objects_1/box_03.png"><b>×3</b></div><span class="arrow">›</span><div class="ing"><img src="../Assets/Materia/Ingredient/22.png"></div><b>Sữa</b></div>
+          <div style="display:flex; align-items:center; gap:8px;"><div class="ing"><img src="../Assets/Materia/Objects_1/box_03.png"><b>×2</b></div><span class="arrow">›</span><div class="ing"><img src="../Assets/Materia/Ingredient/44.png"></div><b>Lúa mì</b></div>
+          <div style="display:flex; align-items:center; gap:8px;"><div class="ing"><img src="../Assets/Materia/Objects_1/box_03.png"><b>×3</b></div><span class="arrow">›</span><div class="ing"><img src="../Assets/Materia/Ingredient/35.png"></div><b>Rau củ</b></div>
+          <div style="display:flex; align-items:center; gap:8px;"><div class="ing"><img src="../Assets/Materia/Objects_1/box_03.png"><b>×3</b></div><span class="arrow">›</span><div class="ing"><img src="../Assets/Materia/Ingredient/13.png"></div><b>Khoai tây</b></div>
+          <div style="display:flex; align-items:center; gap:8px;"><div class="ing"><img src="../Assets/Materia/Objects_1/box_03.png"><b>×4</b></div><span class="arrow">›</span><div class="ing"><img src="../Assets/Materia/Ingredient/43.png"></div><b>Thịt</b></div>
+        </div>
+      </div>
+      <div class="card" style="padding:10px 14px;">
+        <div style="display:flex; align-items:center; gap:10px; font-weight:800; font-size:21px; color:#b23a2a;"><img src="../Assets/Materia/Objects_1/box_01.png" style="width:46px;">Máy chế biến <span style="font-size:15px; color:var(--soft);">nguyên liệu → hàng giá trị</span></div>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
+          <div style="display:flex; align-items:center; gap:8px;"><div class="ing"><img src="../Assets/Materia/Ingredient/44.png"><b>×2</b></div><span class="arrow">›</span><div class="ing"><img src="../Assets/Materia/Ingredient/27.png"></div><b>Bột</b></div>
+          <div style="display:flex; align-items:center; gap:8px;"><div class="ing"><img src="../Assets/Materia/Ingredient/22.png"><b>×2</b></div><span class="arrow">›</span><div class="ing"><img src="../Assets/Materia/Ingredient/39.png"></div><b>Bơ</b></div>
+          <div style="display:flex; align-items:center; gap:8px;"><div class="ing"><img src="../Assets/Materia/Ingredient/22.png"><b>×3</b></div><span class="arrow">›</span><div class="ing"><img src="../Assets/Materia/Ingredient/15.png"></div><b>Phô mai</b></div>
+          <div style="display:flex; align-items:center; gap:8px;"><div class="ing"><img src="../Assets/Materia/Ingredient/43.png"><b>×2</b></div><span class="arrow">›</span><div class="ing"><img src="../Assets/Materia/Food_fast/24.png"></div><b>Xúc xích</b></div>
+          <div style="display:flex; align-items:center; gap:8px;"><div class="ing"><img src="../Assets/Materia/Ingredient/22.png"><b>×1</b></div><span style="font-weight:800;">+</span><div class="ing"><img src="../Assets/Materia/Ingredient/37.png"><b>×2</b></div><span class="arrow">›</span><div class="ing"><img src="../Assets/Materia/Ingredient/40.png"></div><b>Kem trứng</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="note">Gom theo loại máy (2 cột có tiêu đề và hình máy) thay vì lặp hình máy ở từng dòng; tab chọn dạng rãnh tối có ô sáng.</p>
+
+<!-- ============ 5. ICON NHẠC / LOA ============ -->
+<h2 class="cap">5 · Nút nhạc nền / âm thanh (vẽ theo phong cách hoạt hình của game)</h2>
+<div style="width:1280px; margin:0 auto; display:flex; gap:28px; align-items:center; background:#e8a565; border-radius:18px; padding:22px 30px;">
+  <div class="rb"><svg class="g" viewBox="0 0 64 64"><path d="M24 14 L50 8 L50 42" fill="none" stroke="#3b2414" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 14 L50 8 L50 42" fill="none" stroke="#ffc93c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 14 L24 48" stroke="#3b2414" stroke-width="9" stroke-linecap="round"/><path d="M24 14 L24 48" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/><ellipse cx="17" cy="49" rx="10" ry="8" fill="#ff8f2a" stroke="#3b2414" stroke-width="3.5"/><ellipse cx="43" cy="43" rx="10" ry="8" fill="#ff8f2a" stroke="#3b2414" stroke-width="3.5"/><ellipse cx="14" cy="46" rx="3" ry="2" fill="#fff" opacity=".8"/><ellipse cx="40" cy="40" rx="3" ry="2" fill="#fff" opacity=".8"/></svg></div>
+  <div class="rb"><svg class="g" viewBox="0 0 64 64"><path d="M8 24 H18 L32 12 V52 L18 40 H8 Z" fill="#5aa9e6" stroke="#3b2414" stroke-width="3.5" stroke-linejoin="round"/><path d="M11 27 H18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M40 22 Q47 32 40 42" fill="none" stroke="#3b2414" stroke-width="8" stroke-linecap="round"/><path d="M40 22 Q47 32 40 42" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M47 14 Q59 32 47 50" fill="none" stroke="#3b2414" stroke-width="8" stroke-linecap="round"/><path d="M47 14 Q59 32 47 50" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <div style="font-weight:800; color:#5a3214; font-size:22px;">Đang bật</div>
+  <div style="width:40px;"></div>
+  <div class="rb off"><svg class="g" viewBox="0 0 64 64"><path d="M24 14 L50 8 L50 42" fill="none" stroke="#3b2414" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 14 L50 8 L50 42" fill="none" stroke="#ffc93c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 14 L24 48" stroke="#3b2414" stroke-width="9" stroke-linecap="round"/><path d="M24 14 L24 48" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/><ellipse cx="17" cy="49" rx="10" ry="8" fill="#ff8f2a" stroke="#3b2414" stroke-width="3.5"/><ellipse cx="43" cy="43" rx="10" ry="8" fill="#ff8f2a" stroke="#3b2414" stroke-width="3.5"/></svg><svg viewBox="0 0 64 64" style="position:absolute;"><path d="M12 52 L52 12" stroke="#3b2414" stroke-width="11" stroke-linecap="round"/><path d="M12 52 L52 12" stroke="#ff5a4a" stroke-width="6" stroke-linecap="round"/></svg></div>
+  <div class="rb off"><svg class="g" viewBox="0 0 64 64"><path d="M8 24 H18 L32 12 V52 L18 40 H8 Z" fill="#5aa9e6" stroke="#3b2414" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 22 Q47 32 40 42" fill="none" stroke="#3b2414" stroke-width="8" stroke-linecap="round"/><path d="M40 22 Q47 32 40 42" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><svg viewBox="0 0 64 64" style="position:absolute;"><path d="M12 52 L52 12" stroke="#3b2414" stroke-width="11" stroke-linecap="round"/><path d="M12 52 L52 12" stroke="#ff5a4a" stroke-width="6" stroke-linecap="round"/></svg></div>
+  <div style="font-weight:800; color:#5a3214; font-size:22px;">Đang tắt</div>
+</div>
+<p class="note">Nốt nhạc vàng-cam và loa xanh có viền nâu đậm, điểm sáng trắng — cùng kiểu icon hoạt hình của bộ UI game. Tắt: icon mờ + gạch đỏ viền nâu.</p>
+
+<!-- ============ 6. CHUYỂN CẢNH ============ -->
+<h2 class="cap">6 · Hiệu ứng chuyển cảnh Nhà hàng ↔ Farm (bấm để xem)</h2>
+<div style="width:1280px; margin:0 auto 10px; display:flex; gap:14px;">
+  <div class="btn b-yellow" style="width:330px; height:60px; font-size:21px; cursor:pointer;" onclick="play('doors')">A · Cửa gỗ đóng – mở</div>
+  <div class="btn b-green" style="width:330px; height:60px; font-size:21px; cursor:pointer;" onclick="play('clouds')">B · Mây trôi ngang</div>
+  <div class="btn b-gray" style="width:330px; height:60px; font-size:21px; cursor:pointer;" onclick="play('iris')">C · Vòng tròn thu – mở</div>
+</div>
+<div class="screen rest" id="tr" style="cursor:pointer;" onclick="play('doors')">
+  <div id="sceneLabel" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:60px; font-weight:800; color:#fff3dc; text-shadow:0 4px 0 #3b2414;">Nhà hàng</div>
+  <!-- A: cửa gỗ -->
+  <div id="dl" style="position:absolute; top:0; bottom:0; left:-50%; width:50%; background:repeating-linear-gradient(90deg,#8a5a34 0 60px,#7a4e2c 60px 64px); border-right:8px solid #3b2414; transition:left .45s cubic-bezier(.5,0,.3,1);"></div>
+  <div id="dr" style="position:absolute; top:0; bottom:0; right:-50%; width:50%; background:repeating-linear-gradient(90deg,#8a5a34 0 60px,#7a4e2c 60px 64px); border-left:8px solid #3b2414; transition:right .45s cubic-bezier(.5,0,.3,1);"></div>
+  <div id="sign" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(0); transition:transform .3s cubic-bezier(.3,1.6,.5,1); background:var(--parch); border:6px solid #3b2414; border-radius:24px; padding:14px 34px; display:flex; align-items:center; gap:14px; font-weight:800; font-size:34px;"><img id="signIcon" src="../Assets/Materia/HappyHarvest/Crops/Wheat/Sprites/Sprite_Wheat_05.png" style="width:64px;"><span id="signText">Đi tới Nông trại</span></div>
+  <!-- B: mây -->
+  <div id="cl" style="position:absolute; top:-10%; bottom:-10%; left:110%; width:160%; transition:left .9s ease-in-out; pointer-events:none;">
+    <div style="position:absolute; inset:0 20%; background:#fff;"></div>
+    <div style="position:absolute; left:0; top:5%; width:40%; height:45%; border-radius:50%; background:#fff;"></div><div style="position:absolute; left:6%; top:45%; width:36%; height:55%; border-radius:50%; background:#fff;"></div>
+    <div style="position:absolute; right:0; top:8%; width:40%; height:45%; border-radius:50%; background:#fff;"></div><div style="position:absolute; right:6%; top:48%; width:36%; height:52%; border-radius:50%; background:#fff;"></div>
+  </div>
+  <!-- C: vòng tròn -->
+  <div id="iris" style="position:absolute; inset:0; pointer-events:none; background:radial-gradient(circle at 50% 55%, transparent 0, transparent var(--r,100%), #2a1810 calc(var(--r,100%) + 1px));"></div>
+</div>
+<p class="note">A: hai cánh cửa gỗ khép lại giữa màn hình, tấm bảng “Đi tới Nông trại / Về Nhà hàng” bật ra kèm icon, rồi cửa mở ra cảnh mới. B: dải mây trắng trôi ngang che màn hình rồi trôi đi. C: vòng tròn thu nhỏ vào nhân vật rồi mở ra (kiểu phim hoạt hình).</p>
+
+<script>
+  function fit(){ var s=Math.min(1,(window.innerWidth-32)/1280); document.body.style.zoom=s; }
+  window.addEventListener('resize',fit); fit();
+  var atFarm=false, busy=false;
+  function swap(){ atFarm=!atFarm; var tr=document.getElementById('tr'); tr.className='screen'+(atFarm?'':' rest'); document.getElementById('sceneLabel').textContent=atFarm?'Nông trại':'Nhà hàng';
+    document.getElementById('signText').textContent=atFarm?'Về Nhà hàng':'Đi tới Nông trại'; }
+  function play(kind){ if(busy) return; busy=true; var w=function(ms,f){setTimeout(f,ms);};
+    if(kind==='doors'){ var l=document.getElementById('dl'),r=document.getElementById('dr'),s=document.getElementById('sign');
+      l.style.left='0'; r.style.right='0'; w(420,function(){ s.style.transform='translate(-50%,-50%) scale(1)'; w(700,function(){ swap(); s.style.transform='translate(-50%,-50%) scale(0)'; w(200,function(){ l.style.left='-50%'; r.style.right='-50%'; w(480,function(){ busy=false; document.getElementById('signText').textContent=atFarm?'Về Nhà hàng':'Đi tới Nông trại'; }); }); }); }); }
+    else if(kind==='clouds'){ var c=document.getElementById('cl'); c.style.transition='left .9s ease-in-out'; c.style.left='-30%'; w(900,function(){ swap(); c.style.left='-170%'; w(900,function(){ c.style.transition='none'; c.style.left='110%'; busy=false; }); }); }
+    else { var el=document.getElementById('iris'), t0=performance.now();
+      function step(t){ var k=(t-t0)/1300; var r; if(k<0.45) r=100*(1-k/0.45); else if(k<0.6){ r=0; if(!el.dataset.sw){ el.dataset.sw=1; swap(); } } else r=100*((k-0.6)/0.4); el.style.setProperty('--r',Math.max(0,r)+'%'); if(k<1) requestAnimationFrame(step); else { el.style.setProperty('--r','100%'); delete el.dataset.sw; busy=false; } }
+      requestAnimationFrame(step); } }
+</script>
+</body>
+</html>

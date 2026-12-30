@@ -1,0 +1,6 @@
+Audio credits (all CC0 / public domain)
+Sound effects: Kenney (www.kenney.nl) - Interface Sounds, UI Audio, Casino Audio, Impact Sounds, Music Jingles, RPG Audio. License: CC0 1.0.
+Music:
+ - music_menu.ogg  : "Flowerbed Fields" loop by Zane Little Music - opengameart.org/content/flowerbed-fields-loop (CC0)
+ - music_game.mp3  : "Happy Clappy Loop" by owlishmedia - opengameart.org/content/happy-clappy-loop (CC0)
+ - music_rush.mp3  : "Happy Adventure (loop)" by tinyworlds - opengameart.org/content/happy-adventure-loop (CC0)

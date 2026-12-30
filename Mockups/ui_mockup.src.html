@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavilon UI mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#4a2c14; --soft:#7a5634; --parch:#fde9c4; --wood:#5b3a20; --dark:#3b2414; --gold:#f5a623; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#2a1d14; font-family:'Baloo 2', system-ui, sans-serif; color:var(--ink); padding:24px 16px 48px; }
+  h2.cap { color:#f3d9b1; font-weight:700; font-size:26px; margin:28px auto 10px; width:1280px; }
+  .screen { position:relative; width:1280px; margin:0 auto; aspect-ratio:16/9; border-radius:22px; overflow:hidden; border:8px solid #120c08;
+            background:#e8a565; background-image:linear-gradient(90deg,rgba(255,255,255,.08) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.08) 50%,transparent 50%); background-size:64px 64px; }
+  .counter { position:absolute; left:0; right:0; bottom:0; height:15%; background:#8a5a34; border-top:6px solid var(--dark); }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; color:#fff; font-weight:800; text-shadow:0 2px 0 rgba(0,0,0,.35);
+         border-style:solid; border-width:18px 26px 22px; border-image-slice:40 50 46 fill; border-image-repeat:stretch; }
+  .green { border-image-source:url("../Assets/Materia/Ui/Btn_Green.png"); }
+  .yellow { border-image-source:url("../Assets/Materia/Ui/Btn_Yellow.png"); }
+  .gray { border-image-source:url("../Assets/Materia/Ui/Btn_Gray.png"); }
+  .red { border-image-source:url("../Assets/Materia/Ui/Btn_Red.png"); }
+  .panel { border-style:solid; border-width:34px; border-image:url("../Assets/Materia/Ui/Cartoon RPG UI_Window - Popup.png") 70 fill / 34px stretch; }
+  .row { border-style:solid; border-width:12px 16px; border-image:url("../Assets/Materia/Ui/Cartoon RPG UI_Progress Bar - Background.png") 30 40 fill / 12px 16px stretch; }
+  .round { width:54px; height:54px; border-radius:50%; background:var(--dark); border:3px solid var(--gold); display:flex; align-items:center; justify-content:center; color:var(--parch); font-weight:800; font-size:18px; }
+  .round img { width:34px; height:34px; object-fit:contain; }
+  .tile { background:var(--parch); border:4px solid #6b4226; border-bottom-width:9px; border-radius:20px; text-align:center; padding:12px 6px 8px; font-weight:700; font-size:20px; color:var(--ink); }
+  .tile img { width:70px; height:70px; object-fit:contain; display:block; margin:0 auto 2px; }
+  .field { background:var(--parch); border:3px solid #8a5a34; border-radius:14px; height:58px; display:flex; align-items:center; gap:10px; padding:0 16px; font-size:20px; color:#a4825e; font-weight:600; }
+  .field b { color:var(--ink); }
+  .note { font-size:18px; color:#c9a97f; width:1280px; margin:8px auto 0; }
+</style>
+</head>
+<body>
+
+<h2 class="cap">1 · Menu chính</h2>
+<div class="screen">
+  <div class="counter"></div>
+  <!-- góc trên trái: chân dung + tên quán -->
+  <div style="position:absolute; top:20px; left:22px; display:flex; align-items:center; gap:10px; background:var(--dark); border:3px solid var(--gold); border-radius:999px; padding:4px 18px 4px 4px;">
+    <div style="width:52px; height:52px; border-radius:50%; background:var(--parch); overflow:hidden;"><img src="../Assets/Materia/Characters/Waiters/Idle/Idle_00.png" style="width:120%; margin:-6px 0 0 -10%;"></div>
+    <span style="color:var(--parch); font-weight:700; font-size:20px;">Bếp Nhà Mây</span>
+  </div>
+  <!-- góc trên phải: ngôn ngữ / nhạc / âm thanh -->
+  <div style="position:absolute; top:20px; right:22px; display:flex; gap:10px;">
+    <div class="round"><img src="../Assets/Materia/UI_update/Artboard 7.png"></div>
+    <div class="round" style="font-size:20px;">♪</div>
+    <div class="round" style="font-size:20px;">🔊</div>
+  </div>
+  <!-- trái: logo + Tiếp tục -->
+  <div style="position:absolute; left:8%; top:10%; width:38%;">
+    <img src="img/logo.png" style="display:block; width:330px; margin:0 auto; filter:drop-shadow(0 6px 0 rgba(59,36,20,.35));">
+    <div class="btn green" style="margin-top:6px; height:100px; font-size:40px;"><img src="../Assets/Materia/UI_update/Artboard 61.png" style="width:52px;"> Tiếp tục</div>
+    <div style="text-align:center; margin-top:8px; font-weight:700; font-size:20px; color:#5a3214;">Cột mốc 3 · ★ 4.2</div>
+  </div>
+  <!-- phải: 4 ô icon -->
+  <div style="position:absolute; right:6%; top:22%; width:33%; display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+    <div class="tile"><img src="../Assets/Materia/UI_update/Artboard 15.png">Xếp hạng</div>
+    <div class="tile"><img src="../Assets/Materia/Ui/Artboard 9.png">Tài khoản</div>
+    <div class="tile"><img src="../Assets/Materia/UI_update/Artboard 4.png">Hướng dẫn</div>
+    <div class="tile"><img src="../Assets/Materia/UI_update/Artboard 12.png">Quy luật</div>
+  </div>
+  <!-- món ăn bày trên quầy -->
+  <div style="position:absolute; left:2%; right:2%; bottom:3%; display:flex; align-items:flex-end; justify-content:space-between;">
+    <img src="img/chicken.png" style="width:96px; transform:rotate(-12deg);">
+    <img src="img/pizza.png" style="width:118px;">
+    <img src="img/sushi.png" style="width:120px;">
+    <img src="img/donut.png" style="width:100px;">
+    <img src="img/cake.png" style="width:150px; margin-bottom:6px;">
+    <img src="img/burger.png" style="width:124px;">
+    <img src="img/waffle.png" style="width:112px; transform:rotate(8deg);">
+    <img src="img/pudding.png" style="width:100px;">
+    <img src="img/hotdog.png" style="width:116px; transform:rotate(-6deg);">
+  </div>
+</div>
+
+<h2 class="cap">2 · Tài khoản — chưa đăng nhập</h2>
+<div class="screen">
+  <div class="counter"></div>
+  <div class="panel" style="position:absolute; left:6%; right:6%; top:7%; bottom:7%; display:flex; gap:24px; padding:0 8px;">
+    <img src="../Assets/Materia/Ui/Btn_Close.png" style="position:absolute; right:-26px; top:-26px; width:52px;">
+    <!-- trái: lời chào + nhân vật -->
+    <div style="flex:0 0 38%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+      <div style="font-size:42px; font-weight:800; color:#fff3dc; text-shadow:0 3px 0 #3b2414; line-height:1.1;">Tài khoản</div>
+      <div style="font-size:20px; font-weight:600; color:#f5c46b; margin-top:4px;">Lưu quán của bạn, chơi tiếp trên mọi máy</div>
+      <img src="../Assets/Materia/Characters/Waiters/Idle/Idle_00.png" style="width:62%; margin-top:6px;">
+      <div class="row" style="font-size:17px; font-weight:700; color:var(--ink); margin-top:-8px;">Đang chơi khách · tiến trình được giữ lại</div>
+    </div>
+    <!-- phải: cách đăng nhập -->
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:12px; padding-right:6px;">
+      <div class="btn green" style="height:84px; font-size:28px;">  Apple · Google · Email</div>
+      <div style="display:flex; align-items:center; gap:12px; color:#e9c99c; font-weight:700; font-size:18px;">
+        <div style="flex:1; height:3px; background:rgba(255,230,190,.3);"></div>hoặc dùng tên đăng nhập<div style="flex:1; height:3px; background:rgba(255,230,190,.3);"></div>
+      </div>
+      <!-- chọn chế độ: 2 chữ có gạch chân, không giống nút -->
+      <div style="display:flex; gap:28px; font-size:22px; font-weight:800; padding-left:4px;">
+        <span style="color:#fff3dc; border-bottom:4px solid var(--gold); padding-bottom:2px;">Đăng nhập</span>
+        <span style="color:#c9a97f;">Tạo mới</span>
+      </div>
+      <div class="field">👤 <span>Tên đăng nhập</span></div>
+      <div class="field">🔒 <span>Mật khẩu</span><span style="margin-left:auto; font-size:16px; color:#b07a3c;">Quên?</span></div>
+      <div class="btn yellow" style="height:76px; font-size:26px;">Đăng nhập</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="cap">3 · Tài khoản — đã đăng nhập</h2>
+<div class="screen">
+  <div class="counter"></div>
+  <div class="panel" style="position:absolute; left:6%; right:6%; top:7%; bottom:7%; display:flex; gap:24px; padding:0 8px;">
+    <img src="../Assets/Materia/Ui/Btn_Close.png" style="position:absolute; right:-26px; top:-26px; width:52px;">
+    <!-- hồ sơ -->
+    <div style="flex:0 0 44%; display:flex; flex-direction:column; justify-content:center; gap:12px;">
+      <div style="display:flex; align-items:center; gap:16px;">
+        <div style="width:110px; height:110px; border-radius:50%; background:var(--parch); border:5px solid var(--gold); overflow:hidden; flex:none;"><img src="../Assets/Materia/Characters/Waiters/Idle/Idle_00.png" style="width:130%; margin:-8px 0 0 -15%;"></div>
+        <div>
+          <div style="font-size:34px; font-weight:800; color:#fff3dc; line-height:1.05; text-shadow:0 3px 0 #3b2414;">Bếp Nhà Mây</div>
+          <div style="font-size:18px; font-weight:600; color:#f5c46b;">test1 · Tên đăng nhập</div>
+          <div style="display:inline-flex; align-items:center; gap:6px; margin-top:6px; background:#2e6b2f; color:#d8f5c8; font-weight:700; font-size:15px; padding:2px 12px; border-radius:999px;">● Đã lưu trên mây</div>
+        </div>
+      </div>
+      <div style="font-size:17px; font-weight:700; color:#e9c99c; margin-top:6px;">Tên nhà hàng</div>
+      <div style="display:flex; gap:10px;">
+        <div class="field" style="flex:1;"><b>Bếp Nhà Mây</b></div>
+        <div class="btn yellow" style="width:120px; height:58px; font-size:22px;">Lưu</div>
+      </div>
+      <div class="btn gray" style="height:66px; font-size:24px; margin-top:6px;">Đăng xuất</div>
+    </div>
+    <div style="width:3px; background:rgba(255,230,190,.25); margin:40px 0;"></div>
+    <!-- bảo mật: thu gọn thành 2 hàng bấm mở -->
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px;">
+      <div style="font-size:24px; font-weight:800; color:#f5c46b;">Bảo mật</div>
+      <div class="row" style="display:flex; align-items:center; gap:12px; font-size:21px; font-weight:700;">
+        <img src="../Assets/Materia/UI_update/Artboard 69.png" style="width:40px;"> Đổi mật khẩu <span style="margin-left:auto; color:#b07a3c;">›</span>
+      </div>
+      <div class="row" style="display:flex; align-items:center; gap:12px; font-size:21px; font-weight:700;">
+        <img src="../Assets/Materia/UI_update/Artboard 3.png" style="width:40px;"> Liên kết email <span style="margin-left:auto; font-size:15px; color:#2e6b2f;">để lấy lại khi quên</span>
+      </div>
+      <div style="margin-top:18px; text-align:right; font-size:18px; font-weight:700; color:#ff9d88; text-decoration:underline;">Xoá tài khoản</div>
+    </div>
+  </div>
+</div>
+
+<p class="note">Hình nhân vật, nút, khung gỗ và icon lấy trực tiếp từ thư mục Assets của game. Biểu tượng ♪ 🔊 👤 🔒 là tạm, bản thật dùng icon trong bộ UI_update.</p>
+<script>function fit(){var s=Math.min(1,(window.innerWidth-32)/1280);document.body.style.zoom=s;}window.addEventListener("resize",fit);fit();</script>
+</body>
+</html>

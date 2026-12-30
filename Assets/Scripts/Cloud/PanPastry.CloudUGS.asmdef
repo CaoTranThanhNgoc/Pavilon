@@ -1,0 +1,35 @@
+{
+    "name": "PanPastry.CloudUGS",
+    "rootNamespace": "PanPastry",
+    "references": [
+        "PanPastry.CloudBridge",
+        "Unity.Services.Core",
+        "Unity.Services.Authentication",
+        "Unity.Services.Authentication.PlayerAccounts",
+        "Unity.Services.CloudSave",
+        "Unity.Services.Leaderboards"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "PANPASTRY_UGS",
+        "PANPASTRY_LB"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.services.cloudsave",
+            "expression": "3.0.0",
+            "define": "PANPASTRY_UGS"
+        },
+        {
+            "name": "com.unity.services.leaderboards",
+            "expression": "2.0.0",
+            "define": "PANPASTRY_LB"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,48 @@
+# Unity tự tạo lại
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/.utmp/
+
+# Trình soạn code / công cụ trên máy
+.vs/
+.vscode/
+.idea/
+.claude/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pidb
+*.booproj
+
+# Bản build
+*.apk
+*.aab
+*.unitypackage
+*.app
+*_BurstDebugInformation_DoNotShip/
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+
+# Khoá ký app và mật khẩu: không bao giờ đưa lên
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.mobileprovision
+.env
+
+# Hình không dùng tới (~400 MB, chỉ giữ trên máy)
+/_UnusedAssets/
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+desktop.ini
