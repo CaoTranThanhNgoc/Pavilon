@@ -80,6 +80,8 @@ namespace PanPastry
             string m = (e.Message ?? "").ToLowerInvariant();
             // Chưa bật "Username & Password" trong Unity Cloud Dashboard → Authentication
             if (m.Contains("provider is not available") || m.Contains("permission_denied")) return "acc.err_provider";
+            if (m.Contains("too many") || m.Contains("rate limit")) return "acc.err_cloud"; // thử quá nhiều lần liền
+            if (m.Contains("username or password")) return "acc.err_wrong"; // "Invalid username or password"
             if (m.Contains("exist") || m.Contains("taken") || m.Contains("conflict")) return "acc.err_exists";
             if (m.Contains("network") || m.Contains("connect") || m.Contains("timeout") || m.Contains("transport")) return "acc.err_network";
             if (m.Contains("password") && (m.Contains("invalid") || m.Contains("requirement") || m.Contains("format"))) return "acc.err_pass_rules";
@@ -88,7 +90,7 @@ namespace PanPastry
         }
 
         // Hồ sơ đăng nhập: tài khoản tên/mật khẩu dùng hồ sơ mặc định; khách dùng hồ sơ riêng (đăng nhập ẩn danh, giữ danh tính trên máy)
-        const string ProfileUser = "default", ProfileGuest = "guest";
+        const string ProfileUser = "default", ProfileGuest = "guest", ProfileCheck = "check";
 
         static void UseProfile(string profile, bool clearOld)
         {
@@ -118,6 +120,25 @@ namespace PanPastry
                 done(null);
             }
             catch (Exception e) { done(ErrorKey(e, "acc.err_wrong")); }
+        }
+
+        /// Thử đăng nhập ở một hồ sơ riêng rồi quay về phiên cũ: sai mật khẩu thì người chơi vẫn đang đăng nhập như trước.
+        public async void CheckPassword(string user, string pass, Action<string> done)
+        {
+            if (!Ready) { done("acc.err_cloud"); return; }
+            done(await InTurn(async () =>
+            {
+                var auth = AuthenticationService.Instance;
+                UseProfile(ProfileCheck, false);
+                try { await auth.SignInWithUsernamePasswordAsync(user, pass); }
+                finally
+                {
+                    UseProfile(ProfileUser, true);
+                    if (auth.SessionTokenExists)
+                        try { await auth.SignInAnonymouslyAsync(); } // dùng lại phiên đã lưu
+                        catch (Exception e) { Debug.LogWarning("[PanPastry] Session restore: " + e.Message); }
+                }
+            }, e => ErrorKey(e, "acc.err_wrong")));
         }
 
         bool erasing; // đang xoá tài khoản: không gửi thêm tiến trình / điểm (kẻo ghi lại thứ vừa xoá)

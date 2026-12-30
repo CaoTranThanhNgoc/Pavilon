@@ -216,7 +216,7 @@ namespace PanPastry
             if (current == next) { done("acc.err_same_pass"); return; }
             if (!Cloud)
             {
-                if (!CheckLocal(user, current)) { done("acc.err_wrong_pass"); return; }
+                if (!CheckLocal(user, current)) { done(WrongPass(current, "acc.err_wrong_pass")); return; }
                 CacheLocal(user, next);
                 done(null);
                 return;
@@ -226,7 +226,9 @@ namespace PanPastry
             CloudBridge.Impl.ChangePassword(current, next, e =>
             {
                 Busy = false;
-                if (e != null) { done(e == "acc.err_wrong" ? "acc.err_wrong_pass" : e); return; }
+                // máy chủ chỉ nói "invalid password": mật khẩu hiện tại không khớp bản ghi trên máy thì nó là cái sai
+                if (e == "acc.err_wrong" || (e == "acc.err_pass_rules" && !CheckLocal(user, current))) { done(WrongPass(current, "acc.err_wrong_pass")); return; }
+                if (e != null) { done(e); return; }
                 CacheLocal(user, next);
                 done(null);
             });
@@ -238,7 +240,21 @@ namespace PanPastry
             if (!LoggedIn) { done("acc.err_need_login"); return; }
             string user = CurrentUser;
             // tài khoản email (Unity) không có mật khẩu lưu trong game: chỉ cần bấm xác nhận 2 lần
-            if (!IsUnityAccount && !CheckLocal(user, pass)) { done("acc.err_wrong_pass"); return; }
+            if (!IsUnityAccount && !CheckLocal(user, pass))
+            {
+                if (CloudBridge.Impl == null) { done(WrongPass(pass, "acc.err_wrong_pass")); return; }
+                if (!Cloud) { done("acc.err_network"); return; }
+                // bản ghi trên máy có thể đã cũ (đổi mật khẩu ở máy khác): máy chủ mới là nơi quyết định
+                Busy = true;
+                CloudBridge.Impl.CheckPassword(user, pass, e =>
+                {
+                    Busy = false;
+                    if (e != null) { done(e == "acc.err_wrong" || e == "acc.err_pass_rules" ? WrongPass(pass, "acc.err_wrong_pass") : e); return; }
+                    CacheLocal(user, pass);
+                    DeleteAccount(pass, done);
+                });
+                return;
+            }
             // game không có dịch vụ mây: tài khoản chỉ nằm trên máy
             if (CloudBridge.Impl == null) { RemoveLocal(user); done(null); return; }
             // có dịch vụ mây: bắt buộc xoá được trên máy chủ (không thì đăng nhập lại vẫn vào được) → mất mạng thì báo, không xoá nửa vời
@@ -318,12 +334,23 @@ namespace PanPastry
 
         static string Normalize(string user) => (user ?? "").Trim().ToLowerInvariant();
 
+        /// Có chữ có dấu hoặc khoảng trắng: thường do bộ gõ tiếng Việt đang bật, mà ô mật khẩu che chữ nên người chơi không thấy.
+        public static bool HasAccent(string pass)
+        {
+            foreach (char c in pass ?? "") if (c <= 32 || c > 126) return true;
+            return false;
+        }
+
+        /// Báo sai mật khẩu; nếu vừa gõ có dấu thì chỉ ra luôn nguyên nhân.
+        static string WrongPass(string pass, string key) => HasAccent(pass) ? "acc.err_pass_accent" : key;
+
         /// Trả về khoá lỗi (Loc) hoặc null nếu hợp lệ. Có dịch vụ mây thì theo quy tắc mật khẩu của Unity.
         static string Validate(string user, string pass)
         {
             pass = pass ?? "";
             if (user.Length < 3 || user.Length > 16) return "acc.err_user_len";
             foreach (char c in user) if (!(char.IsLetterOrDigit(c) && c < 128) && c != '_') return "acc.err_user_chars";
+            if (HasAccent(pass)) return "acc.err_pass_accent";
             if (Cloud)
             {
                 bool up = false, low = false, dig = false, sym = false;
@@ -417,7 +444,7 @@ namespace PanPastry
             user = Normalize(user);
             if (!Cloud)
             {
-                if (!CheckLocal(user, pass)) { done("acc.err_wrong"); return; }
+                if (!CheckLocal(user, pass)) { done(WrongPass(pass, "acc.err_wrong")); return; }
                 PendingUi.Notice = Loc.F("acc.welcome", user);
                 Switch(user, null);
                 done(null);
@@ -431,7 +458,7 @@ namespace PanPastry
                 {
                     // Mất mạng nhưng đã từng đăng nhập trên máy này: vào chơi bằng bản lưu trên máy
                     if (e == "acc.err_network" && CheckLocal(user, pass)) { cloudChecked = false; PendingUi.Notice = Loc.T("acc.mode_offline"); Switch(user, null); done(null); return; }
-                    LoginFailed(e, done);
+                    LoginFailed(e == "acc.err_wrong" || e == "acc.err_pass_rules" ? WrongPass(pass, "acc.err_wrong") : e, done);
                     return;
                 }
                 CacheLocal(user, pass);

@@ -14,6 +14,8 @@ namespace PanPastry
     {
         const float W = 1360f, H = 880f, Pad = 56f;
         const int FontField = 34, FontButton = 34;
+        const int UserMax = 16, PassMax = 32;
+        const float ShowW = 112f; // chữ "Hiện / Ẩn" ở mép phải ô mật khẩu
         static readonly Color OkColor = new Color(0.62f, 1f, 0.5f), ErrColor = new Color(1f, 0.6f, 0.5f), InfoColor = new Color(1f, 0.88f, 0.6f);
         static readonly Color Light = new Color(1f, 0.95f, 0.86f), Gold = new Color(1f, 0.8f, 0.35f), Faded = new Color(0.86f, 0.72f, 0.55f);
 
@@ -33,6 +35,8 @@ namespace PanPastry
         readonly Image userBg, passBg, shopBg, userIcon, passIcon;
         static readonly Color IconInk = new Color(0.55f, 0.36f, 0.2f);
         readonly Color fieldColor;
+        readonly Text userShow, passShow; // nút hiện / ẩn mật khẩu trong ô
+        bool showPass, userIsPass;       // userIsPass: ô trên đang là "mật khẩu hiện tại"
         bool registerMode;
         Sec sec;
 
@@ -70,11 +74,13 @@ namespace PanPastry
             tabLine = R("TabLine");
             UIKit.Image(tabLine, new Color(0.98f, 0.66f, 0.12f));
 
-            user = Field("User", false, "acc.user", 16, out userBg, out userIcon);
-            pass = Field("Pass", true, "acc.pass", 32, out passBg, out passIcon);
+            user = Field("User", false, "acc.user", UserMax, out userBg, out userIcon);
+            pass = Field("Pass", true, "acc.pass", PassMax, out passBg, out passIcon);
             fieldColor = userBg.color;
-            // "Quên?" nằm gọn bên phải trong ô mật khẩu
-            forgotRt = UIKit.Rect(pass.transform, "Forgot", new Vector2(1, 0), new Vector2(1, 1), new Vector2(-130, 6), new Vector2(-14, -6));
+            userShow = ShowButton(user);
+            passShow = ShowButton(pass);
+            // "Quên?" nằm trong ô mật khẩu, bên trái chữ "Hiện"
+            forgotRt = UIKit.Rect(pass.transform, "Forgot", new Vector2(1, 0), new Vector2(1, 1), new Vector2(-ShowW - 122, 6), new Vector2(-ShowW - 6, -6));
             forgotText = UIKit.Text(forgotRt, 26, TextAnchor.MiddleRight, new Color(0.69f, 0.42f, 0.16f));
             forgotText.raycastTarget = true;
             var fb = forgotRt.gameObject.AddComponent<Button>();
@@ -226,9 +232,42 @@ namespace PanPastry
             if (f.placeholder is Text t) t.text = Loc.T(key);
         }
 
-        static void SetPassword(InputField f, bool on)
+        /// Ô tên đăng nhập dùng lại làm ô "mật khẩu hiện tại": đổi cả giới hạn độ dài, không thì mật khẩu dài hơn 16 ký tự bị cắt mất.
+        void SetUserField(bool password)
         {
-            f.contentType = on ? InputField.ContentType.Password : InputField.ContentType.Standard;
+            userIsPass = password;
+            user.characterLimit = password ? PassMax : UserMax;
+        }
+
+        /// Chữ bấm được "Hiện / Ẩn" ở mép phải ô mật khẩu, cùng kiểu với "Quên?".
+        Text ShowButton(InputField f)
+        {
+            var rt = UIKit.Rect(f.transform, "Show", new Vector2(1, 0), new Vector2(1, 1), new Vector2(-ShowW + 6, 6), new Vector2(-24, -6));
+            var t = UIKit.Text(rt, 26, TextAnchor.MiddleRight, new Color(0.69f, 0.42f, 0.16f));
+            t.raycastTarget = true;
+            var b = rt.gameObject.AddComponent<Button>();
+            b.targetGraphic = t;
+            b.onClick.AddListener(() => { AudioManager.Play("ui_click", 0.6f); showPass = !showPass; ApplyShow(); });
+            return t;
+        }
+
+        /// Hiện / che chữ trong các ô mật khẩu; chữ gõ vào chừa chỗ cho "Hiện" và "Quên?".
+        void ApplyShow()
+        {
+            var type = showPass ? InputField.ContentType.Standard : InputField.ContentType.Password;
+            userShow.text = passShow.text = Loc.T(showPass ? "acc.hide" : "acc.show");
+            userShow.gameObject.SetActive(userIsPass);
+            user.contentType = userIsPass ? type : InputField.ContentType.Standard;
+            pass.contentType = type;
+            Inset(user, userIsPass ? ShowW : 26f);
+            Inset(pass, forgotRt.gameObject.activeSelf ? ShowW + 130f : ShowW);
+        }
+
+        static void Inset(InputField f, float right)
+        {
+            var max = new Vector2(-right, -8);
+            f.textComponent.rectTransform.offsetMax = max;
+            f.placeholder.rectTransform.offsetMax = max;
             f.ForceLabelUpdate();
         }
 
@@ -239,6 +278,7 @@ namespace PanPastry
             foreach (Transform c in panel)
                 if (c.name != "Close" && c.name != "Message") c.gameObject.SetActive(false);
             contentBottom = AccountManager.LoggedIn ? LayoutProfile() : LayoutGuest();
+            ApplyShow();
             Resize();
         }
 
@@ -289,7 +329,7 @@ namespace PanPastry
 
             SetPlaceholder(user, "acc.user");
             SetPlaceholder(pass, "acc.pass");
-            SetPassword(user, false);
+            SetUserField(false);
             userIcon.sprite = UIKit.Glyph("user");
             Place(user, rx, y, rw, 84); y += 84 + 16;
             Place(pass, rx, y, rw, 84); y += 84;
@@ -373,7 +413,7 @@ namespace PanPastry
             if (!del || !unity)
             {
                 SetPlaceholder(user, "acc.cur_pass");
-                SetPassword(user, true);
+                SetUserField(true);
                 userIcon.sprite = UIKit.Glyph("lock");
                 Place(user, rx, y, rw, 80); y += 80 + 16;
             }
@@ -425,6 +465,10 @@ namespace PanPastry
                 case "acc.err_wrong": userBg.color = bad; passBg.color = bad; break;
                 case "acc.err_pass_rules": case "acc.err_pass_len": case "acc.err_same_pass": passBg.color = bad; break;
                 case "acc.err_wrong_pass": userBg.color = bad; break; // đã đăng nhập: ô trên là mật khẩu hiện tại
+                case "acc.err_pass_accent":
+                    if (AccountManager.LoggedIn && AccountManager.HasAccent(user.text)) userBg.color = bad;
+                    if (AccountManager.HasAccent(pass.text)) passBg.color = bad;
+                    break;
                 case "acc.err_shop_len": shopBg.color = bad; break;
                 case "acc.err_empty": case "acc.err_empty_pass":
                     if (user.text.Length == 0) userBg.color = bad;
@@ -469,6 +513,7 @@ namespace PanPastry
         void Open(Sec s)
         {
             sec = s;
+            showPass = false;
             user.text = pass.text = "";
             ClearMarks();
             ClearMessage(); // phần xoá: cảnh báo hiện ngay trong cột, không lặp ở dòng dưới
@@ -542,6 +587,7 @@ namespace PanPastry
             root.SetAsLastSibling();
             registerMode = false;
             sec = Sec.None;
+            showPass = false;
             user.text = pass.text = "";
             shop.text = GameManager.I.S.shopName;
             msg.text = "";

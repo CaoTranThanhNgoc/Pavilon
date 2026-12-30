@@ -43,6 +43,8 @@ namespace PanPastry
         void ChangePassword(string current, string next, Action<string> done);
         /// Xoá vĩnh viễn tài khoản đang đăng nhập + bản lưu trên mây.
         void DeleteAccount(string board, Action<string> done);
+        /// Hỏi máy chủ xem mật khẩu có đúng không, không làm mất phiên đang dùng.
+        void CheckPassword(string user, string pass, Action<string> done);
 
         /// Đăng nhập / đăng ký bằng Tài khoản Unity (email; trang của Unity có sẵn "Quên mật khẩu"): (mã người chơi, khoá lỗi).
         void SignInUnity(Action<string, string> done);
