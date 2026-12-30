@@ -245,7 +245,7 @@ namespace PanPastry
             if (!Cloud) { done("acc.err_network"); return; }
             if (IsUnityAccount && !CloudSynced) { done("acc.err_cloud"); return; }
             Busy = true;
-            Action doDelete = () => CloudBridge.Impl.DeleteAccount(e =>
+            Action doDelete = () => CloudBridge.Impl.DeleteAccount(Ranking.Board, e =>
             {
                 Busy = false;
                 if (e != null) { done(e); return; }

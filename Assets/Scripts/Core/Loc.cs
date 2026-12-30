@@ -273,6 +273,7 @@ namespace PanPastry
             ["farm.on"] = new[] { "Bật", "On" },
             ["farm.off"] = new[] { "Tắt", "Off" },
             ["menu.quit"] = new[] { "Thoát game", "Quit game" },
+            ["menu.policy"] = new[] { "Chính sách quyền riêng tư", "Privacy policy" },
             ["farm.arrive_owner"] = new[] { "Đã tới Farm của bạn", "Welcome to your farm" },
             ["farm.go_owner_hint"] = new[] { "Quản lý các khu, nhân công và kho nông sản", "Manage areas, crew and storage" },
             ["bank.st_bankrupt_sub_owner"] = new[] { "Vay vốn hoặc bán nông sản trong kho Farm", "Borrow or sell farm produce" },

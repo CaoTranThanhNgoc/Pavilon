@@ -42,7 +42,7 @@ namespace PanPastry
         /// Đổi mật khẩu khi đang đăng nhập (cần mật khẩu hiện tại).
         void ChangePassword(string current, string next, Action<string> done);
         /// Xoá vĩnh viễn tài khoản đang đăng nhập + bản lưu trên mây.
-        void DeleteAccount(Action<string> done);
+        void DeleteAccount(string board, Action<string> done);
 
         /// Đăng nhập / đăng ký bằng Tài khoản Unity (email; trang của Unity có sẵn "Quên mật khẩu"): (mã người chơi, khoá lỗi).
         void SignInUnity(Action<string, string> done);

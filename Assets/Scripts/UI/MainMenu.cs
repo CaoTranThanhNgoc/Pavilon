@@ -18,8 +18,10 @@ namespace PanPastry
         };
 
         readonly RectTransform root, content;
-        readonly Text playText, nameText, quitText;
-        readonly RectTransform playIcon, chip;
+        const string PolicyUrl = "https://pavilon-policy.vercel.app/privacy.html";
+
+        readonly Text playText, nameText, quitText, policyText;
+        readonly RectTransform playIcon, chip, policy;
         readonly Image flagImg;
         readonly Text[] tileText = new Text[4];
         readonly AccountPanel account;
@@ -76,6 +78,17 @@ namespace PanPastry
             // dưới nút Chơi: nút Thoát game (nhỏ hơn, màu đỏ)
             var quit = UIKit.Rect(content, "Quit", new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-170, 48), new Vector2(170, 124));
             UIKit.Button(quit, "Ui/Btn_Red", UIKit.Red, Quit, out quitText, 30);
+            // góc dưới trái: chữ gạch chân mở trang chính sách (Google Play yêu cầu xem được ngay trong game, kể cả khi chơi khách)
+            policy = UIKit.Rect(content, "Policy", new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 48), new Vector2(328, 124));
+            var policyHit = UIKit.Image(policy, new Color(0, 0, 0, 0));
+            var pb = policy.gameObject.AddComponent<Button>();
+            pb.targetGraphic = policyHit;
+            pb.onClick.AddListener(() => { AudioManager.Play("ui_click", 0.6f); Application.OpenURL(PolicyUrl + (Loc.Current == Lang.VI ? "?lang=vi" : "?lang=en")); });
+            policyText = UIKit.Text(UIKit.Rect(policy, "Label", Vector2.zero, Vector2.one, new Vector2(8, 0), new Vector2(-8, 0)), UIKit.SizeBody, TextAnchor.MiddleLeft, Color.white);
+            policyText.gameObject.AddComponent<Outline>().effectColor = dark;
+            var line = UIKit.Image(UIKit.Rect(policy, "Underline", new Vector2(0, 0.5f), new Vector2(1, 0.5f), new Vector2(8, -22), new Vector2(-8, -19)), Color.white);
+            line.raycastTarget = false;
+            line.gameObject.AddComponent<Outline>().effectColor = dark;
 
             // ----- phải: 3 ô icon xếp dọc dưới cụm nút góc trên phải (không che giữa tranh) -----
             Action[] acts = { () => board.Open(), () => account.Open(), StartTutorial };
@@ -227,6 +240,8 @@ namespace PanPastry
             var s = GameManager.I.S;
             playText.text = Loc.T("menu.play");
             quitText.text = Loc.T("menu.quit");
+            policyText.text = Loc.T("menu.policy");
+            policy.offsetMax = new Vector2(28 + policyText.preferredWidth + 16, policy.offsetMax.y); // gạch chân vừa khít chữ
             // icon ▶ + chữ thành một cụm canh giữa nút
             float tw = Mathf.Min(playText.preferredWidth, 380f), gap = 20f, iw = 68f;
             float startX = -(iw + gap + tw) / 2f;

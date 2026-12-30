@@ -7,6 +7,7 @@ using Unity.Services.Authentication.PlayerAccounts;
 using Unity.Services.CloudSave;
 using Unity.Services.Core;
 using Unity.Services.Leaderboards;
+using Unity.Services.Leaderboards.Exceptions;
 using UnityEngine;
 
 namespace PanPastry
@@ -119,20 +120,41 @@ namespace PanPastry
             catch (Exception e) { done(ErrorKey(e, "acc.err_wrong")); }
         }
 
-        public async void DeleteAccount(Action<string> done)
+        bool erasing; // đang xoá tài khoản: không gửi thêm tiến trình / điểm (kẻo ghi lại thứ vừa xoá)
+
+        /// Bỏ tên và điểm của người chơi khỏi bảng xếp hạng. Game không có quyền xoá hẳn một dòng (chỉ máy chủ quản trị mới được),
+        /// nên ghi đè: tên trống, điểm 0, ẩn khỏi bảng. Phần còn lại chỉ là một mã ngẫu nhiên không gắn với ai.
+        static async Task EraseScore(string board)
+        {
+            try { await LeaderboardsService.Instance.GetPlayerScoreAsync(board); }
+            catch (LeaderboardsException e) when (e.Reason == LeaderboardsExceptionReason.EntryNotFound || e.Reason == LeaderboardsExceptionReason.NotFound
+                || e.Reason == LeaderboardsExceptionReason.LeaderboardNotFound) { return; } // chưa từng lên bảng
+            var left = await LeaderboardsService.Instance.AddPlayerScoreAsync(board, 0,
+                new AddPlayerScoreOptions { Metadata = new Meta { name = "", closed = 1 } });
+            if (left.Score > 0) // bảng để chế độ "giữ điểm cao nhất" thì ghi đè không ăn
+                Debug.LogWarning("[PanPastry] Leaderboard " + board + ": đặt Update Type = Keep latest trên Unity Dashboard để xoá được điểm khi xoá tài khoản.");
+        }
+
+        public async void DeleteAccount(string board, Action<string> done)
         {
             try
             {
                 if (!SignedIn) { done("acc.err_cloud"); return; }
-                try { await CloudSaveService.Instance.Data.Player.DeleteAsync(SaveField); } catch (Exception) { } // chưa có bản lưu cũng được
+                erasing = true;
+                await Task.WhenAny(sending, Task.Delay(5000)); // tiến trình / điểm đang gửi dở: chờ xong rồi mới xoá
+                // lỗi mạng giữa chừng thì dừng và báo lỗi, tài khoản vẫn còn để bấm xoá lại
+                await EraseScore(board);
+                try { await CloudSaveService.Instance.Data.Player.DeleteAsync(SaveField); }
+                catch (CloudSaveException e) when (e.Reason == CloudSaveExceptionReason.NotFound) { } // chưa có bản lưu cũng được
                 await AuthenticationService.Instance.DeleteAccountAsync();
                 // xoá xong: bỏ hết phiên đăng nhập còn nhớ (không tự vào lại tài khoản vừa xoá)
                 try { if (PlayerAccountService.Instance.IsSignedIn) PlayerAccountService.Instance.SignOut(); } catch (Exception) { }
                 try { if (AuthenticationService.Instance.IsSignedIn) AuthenticationService.Instance.SignOut(true); } catch (Exception) { }
                 try { AuthenticationService.Instance.ClearSessionToken(); } catch (Exception) { }
+                erasing = false;
                 done(null);
             }
-            catch (Exception e) { done(ErrorKey(e, "acc.err_cloud")); }
+            catch (Exception e) { erasing = false; done(ErrorKey(e, "acc.err_cloud")); }
         }
 
         // ----- Tài khoản Unity (Unity Player Accounts: đăng nhập bằng email trên trang của Unity, có "Quên mật khẩu") -----
@@ -260,7 +282,7 @@ namespace PanPastry
         {
             try
             {
-                if (!SignedIn) { done?.Invoke("acc.err_cloud"); return; }
+                if (!SignedIn || erasing) { done?.Invoke("acc.err_cloud"); return; }
                 await Sending(CloudSaveService.Instance.Data.Player.SaveAsync(new Dictionary<string, object> { { SaveField, json } }));
                 done?.Invoke(null);
             }
@@ -276,7 +298,7 @@ namespace PanPastry
         {
             try
             {
-                if (!SignedIn) return;
+                if (!SignedIn || erasing) return;
                 await Sending(LeaderboardsService.Instance.AddPlayerScoreAsync(board, score,
                     new AddPlayerScoreOptions { Metadata = new Meta { name = displayName, closed = closed ? 1 : 0 } }));
                 LastBoardError = null;
